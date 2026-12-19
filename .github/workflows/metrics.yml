@@ -12,7 +12,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: tutinoko2048/metrics@65836723097537a54cd8eb90f61839426b4266b6 # latest
+      - uses: tutinoko2048/metrics@2ae2dae8407220546f2c246cdaf14964e6afddb2 # latest
         with:
           # Your GitHub token
           # The following scopes are required:
