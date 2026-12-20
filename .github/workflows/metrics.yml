@@ -10,7 +10,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: tutinoko2048/profile-metrics@2aa1bf7183dec36e074e7190866ec9e90a5cdadd # main
+      - uses: tutinoko2048/profile-metrics@63c787ad38bb0ecfee15e467aa8bc62482b36987 # main
         with:
           # Classic token: repo and read:org include private contributions,
           # read:packages counts container packages
