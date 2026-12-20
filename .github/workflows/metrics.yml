@@ -1,37 +1,18 @@
-# Visit https://github.com/lowlighter/metrics#-documentation for full reference
+# Renders github-metrics.svg with https://github.com/tutinoko2048/profile-metrics
 name: Metrics
 on:
-  # Schedule updates (each hour)
-  schedule: [{cron: "0 */6 * * *"}]
-  # Lines below let you run workflow manually and on each commit
+  schedule: [{ cron: "0 */6 * * *" }]
   workflow_dispatch:
-  push: {branches: ["master", "main"]}
+  push: { branches: [main] }
 jobs:
   github-metrics:
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: tutinoko2048/metrics@e2e6a14c735e076997e12c2d450cacb258a69ded # latest
+      - uses: tutinoko2048/profile-metrics@d08c954d3fdf9c90b4920641c17e11337e0b155a # main
         with:
-          # Your GitHub token
-          # The following scopes are required:
-          #  - public_access (default scope)
-          # The following additional scopes may be required:
-          #  - read:org      (for organization related metrics)
-          #  - read:user     (for user related data)
-          #  - read:packages (for some packages related data)
-          #  - repo          (optional, if you want to include private repositories)
+          # Classic token: repo and read:org include private contributions,
+          # read:packages counts container packages
           token: ${{ secrets.METRICS_TOKEN }}
-
-          # Options
-          user: tutinoko2048
-          template: classic
-          base: header, activity, community, repositories, metadata
-          config_timezone: Asia/Tokyo
-          plugin_activity: yes
-          plugin_activity_days: 14
-          plugin_activity_filter: all
-          plugin_activity_limit: 5
-          plugin_activity_load: 300
-          plugin_activity_visibility: public
+          timezone: Asia/Tokyo
